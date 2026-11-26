@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Справочник алгоритмов сортировки с демонстрациями и примерами кода.">
+<title>Алгоритмы сортировки</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    color: #333;
+    background: #f5f5f5;
+    font: 14px/1.45 Arial, Helvetica, sans-serif;
+}
+a { color: #08c; text-decoration: none; }
+a:hover { color: #005580; text-decoration: underline; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.clearfix:before, .clearfix:after, .row:before, .row:after { display: table; content: " "; }
+.clearfix:after, .row:after { clear: both; }
+.container { width: 1170px; max-width: calc(100% - 30px); margin: 0 auto; }
+
+.navbar {
+    min-height: 50px;
+    color: #ddd;
+    background: #222;
+    background-image: linear-gradient(to bottom, #333, #222);
+    border-bottom: 1px solid #080808;
+    box-shadow: 0 1px 3px rgba(0,0,0,.18);
+}
+.navbar-inner { min-height: 50px; }
+.navbar-brand {
+    float: left;
+    display: block;
+    padding: 15px 20px 15px 0;
+    color: #eee;
+    font-size: 18px;
+    text-shadow: 0 -1px 0 rgba(0,0,0,.4);
+    white-space: nowrap;
+}
+.navbar-brand:hover { color: #fff; text-decoration: none; }
+.navbar-links { float: left; margin: 0; padding: 0; list-style: none; }
+.navbar-links li { float: left; }
+.navbar-links a {
+    display: block;
+    padding: 17px 15px;
+    color: #ccc;
+    font-size: 13px;
+    text-shadow: 0 -1px 0 rgba(0,0,0,.3);
+}
+.navbar-links a:hover, .navbar-links a.active { color: #fff; background: #111; text-decoration: none; }
+
+.page { padding-top: 22px; padding-bottom: 30px; }
+h1 { margin: 0 0 8px; color: #333; font-size: 25px; font-weight: normal; }
+.page-intro { margin: 0 0 18px; color: #666; }
+.row { margin-right: -8px; margin-left: -8px; }
+.col-md-3, .col-md-6, .col-md-5, .col-md-7 { float: left; min-height: 1px; padding: 0 8px; }
+.col-md-3 { width: 25%; }
+.col-md-6 { width: 50%; }
+.col-md-5 { width: 41.66666667%; }
+.col-md-7 { width: 58.33333333%; }
+.panel {
+    margin-bottom: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+.panel-heading {
+    min-height: 39px;
+    padding: 10px 12px;
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+    background: #f5f5f5;
+    background-image: linear-gradient(to bottom, #fff, #f5f5f5);
+    border-bottom: 1px solid #ddd;
+    border-radius: 3px 3px 0 0;
+}
+.panel-heading .small { float: right; color: #777; font-size: 12px; font-weight: normal; }
+.panel-body { padding: 12px; }
+
+.algorithm-list { margin: 0; padding: 0; }
+.algorithm-button {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    color: #08c;
+    text-align: left;
+    background: #fff;
+    border: 0;
+    border-bottom: 1px solid #eee;
+}
+.algorithm-button:hover { color: #005580; background: #f5f5f5; }
+.algorithm-button.selected { color: #fff; background: #08c; font-weight: bold; }
+.algorithm-number { display: inline-block; width: 25px; color: #999; font-size: 11px; }
+.algorithm-button.selected .algorithm-number { color: #d9eff9; }
+
+.toolbar { padding: 10px; background: #fafafa; border-bottom: 1px solid #eee; }
+.toolbar .btn, .toolbar .field { display: inline-block; margin: 0 4px 3px 0; vertical-align: middle; }
+.btn {
+    display: inline-block;
+    padding: 6px 11px;
+    color: #333;
+    line-height: 1.4;
+    text-align: center;
+    background: #fff;
+    background-image: linear-gradient(to bottom, #fff, #e6e6e6);
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.05);
+}
+.btn:hover { background: #e6e6e6; border-color: #adadad; }
+.btn-primary { color: #fff; background: #08c; background-image: linear-gradient(to bottom, #08c, #0077b3); border-color: #0077b3; text-shadow: 0 -1px 0 rgba(0,0,0,.2); }
+.btn-primary:hover { color: #fff; background: #0077b3; }
+.btn:disabled { opacity: .5; cursor: default; }
+.field { color: #555; font-size: 12px; }
+.field input[type=range] { width: 85px; vertical-align: middle; }
+.field select { padding: 5px; border: 1px solid #ccc; border-radius: 3px; background: #fff; }
+
+.chart-wrap { padding: 13px 12px 8px; }
+.chart-meta { margin-bottom: 8px; color: #777; font-size: 12px; }
+.chart-meta span:last-child { float: right; }
+.chart {
+    height: 255px;
+    overflow: hidden;
+    padding: 0 6px;
+    font-size: 0;
+    line-height: 0;
+    white-space: nowrap;
+    background-color: #fff;
+    background-image: linear-gradient(to bottom, transparent 49px, #eee 50px);
+    background-size: 100% 50px;
+    border-left: 1px solid #ddd;
+    border-bottom: 2px solid #888;
+}
+.bar { position: relative; display: inline-block; vertical-align: bottom; min-width: 1px; background: #3698c8; transition: height .08s linear, background-color .08s linear; }
+.bar.compare { background: #f0ad4e; }
+.bar.swap { background: #d9534f; }
+.bar.done { background: #5cb85c; }
+.bar.pivot { background: #8057a5; }
+.bar-value { position: absolute; bottom: 100%; left: 50%; display: none; color: #555; font-size: 9px; line-height: 1.2; white-space: nowrap; transform: translateX(-50%); }
+.chart.show-values .bar-value { display: block; }
+.legend { padding: 9px 12px; color: #666; font-size: 11px; border-top: 1px solid #eee; }
+.legend-item { display: inline-block; margin-right: 13px; }
+.legend-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 3px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.12); }
+.progress-area { padding: 0 12px 12px; }
+.progress-track { height: 8px; background: #eee; border: 1px solid #ddd; border-radius: 2px; }
+.progress-fill { width: 0; height: 100%; background: #08c; }
+.progress-caption { margin-top: 4px; color: #777; font-size: 11px; }
+.progress-caption span:last-child { float: right; }
+
+.algo-name { margin: 0 0 3px; color: #333; font-size: 19px; font-weight: normal; }
+.algo-en { margin-bottom: 9px; color: #888; font-size: 12px; }
+.algo-description { margin: 0 0 10px; color: #555; }
+.metrics { width: 100%; border-collapse: collapse; font-size: 12px; }
+.metrics th, .metrics td { padding: 7px 5px; border-top: 1px solid #eee; text-align: left; vertical-align: top; }
+.metrics th { width: 47%; color: #777; font-weight: normal; }
+.metrics td { color: #333; font-weight: bold; }
+.best-for { margin-top: 10px; padding: 8px; color: #555; background: #f5f5f5; border: 1px solid #e5e5e5; font-size: 12px; }
+
+.lower-row { clear: both; }
+.text-panel p { margin: 0 0 9px; color: #555; }
+.steps-list { margin: 6px 0 0; padding-left: 21px; color: #555; }
+.steps-list li { margin: 5px 0; }
+.code-heading { overflow: hidden; }
+.code-heading > span { float: left; margin-right: 8px; }
+.code-tabs { display: inline-block; }
+.code-tab { padding: 5px 9px; color: #08c; background: #f5f5f5; border: 1px solid #ddd; border-right: 0; font-size: 12px; }
+.code-tab:last-child { border-right: 1px solid #ddd; }
+.code-tab.active { color: #333; background: #fff; }
+.copy-button { float: right; padding: 5px 9px; color: #333; background: #fff; border: 1px solid #ccc; border-radius: 3px; font-size: 12px; }
+.copy-button:hover { background: #eee; }
+pre { max-height: 440px; margin: 0; padding: 13px; overflow: auto; color: #333; background: #f7f7f7; border-top: 1px solid #eee; font: 12px/1.5 Consolas, "Courier New", monospace; white-space: pre; tab-size: 4; }
+.code-foot { padding: 7px 12px; color: #777; background: #fafafa; border-top: 1px solid #eee; font-size: 11px; }
+
+@media (max-width: 1050px) {
+    .container { width: auto; }
+    .col-md-3:first-child { width: 33.333333%; }
+    .col-md-6 { width: 66.666667%; }
+    .col-md-3:last-child { float: none; clear: both; width: 100%; }
+}
+@media (max-width: 700px) {
+    .navbar-brand { float: none; padding: 12px 0 8px; }
+    .navbar-links { float: none; overflow: hidden; }
+    .navbar-links a { padding: 11px 12px; white-space: nowrap; }
+    .col-md-3, .col-md-6, .col-md-5, .col-md-7,
+    .col-md-3:first-child, .col-md-6, .col-md-3:last-child { float: none; width: 100%; }
+    .algorithm-button { display: inline-block; width: 50%; vertical-align: top; }
+    .chart { height: 220px; }
+    .copy-button { float: none; }
+}
+@media (max-width: 420px) {
+    .container { max-width: calc(100% - 20px); }
+    .toolbar { padding: 8px; }
+    .toolbar .btn { padding: 6px 8px; }
+    .field input[type=range] { width: 65px; }
+    .chart { padding: 0 3px; }
+    .legend-item { margin-right: 7px; }
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="container navbar-inner">
+        <a class="navbar-brand" href="#catalog">Алгоритмы сортировки</a>
+        <ul class="navbar-links">
+            <li><a class="active" href="#catalog">Алгоритмы</a></li>
+            <li><a href="#visual">Демонстрация</a></li>
+            <li><a href="#details">Описание</a></li>
+            <li><a href="#code">Код</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container page" id="catalog">
+    <h1>Справочник алгоритмов сортировки</h1>
+    <p class="page-intro">Выберите алгоритм, посмотрите его работу и изучите пример реализации.</p>
+
+    <div class="row">
+      <div class="col-md-3">
+        <aside class="panel algorithm-panel">
+            <div class="panel-heading">Список алгоритмов <span class="small">12</span></div>
+            <div class="algorithm-list" id="algorithmList"></div>
+        </aside>
+      </div>
+      <div class="col-md-6">
+        <section class="panel visual-panel" id="visual">
+            <div class="panel-heading">Демонстрация <span class="small" id="currentAlgoLabel">Bubble sort</span></div>
+            <div class="toolbar">
+                <button class="btn btn-primary" id="runBtn">Запустить</button>
+                <button class="btn" id="stepBtn">Следующий шаг</button>
+                <button class="btn" id="resetBtn">Сбросить</button>
+                <span class="toolbar-spacer"></span>
+                <label class="field">Элементов
+                    <input id="sizeInput" type="range" min="8" max="64" value="32">
+                    <span id="sizeValue">32</span>
+                </label>
+                <label class="field">Скорость
+                    <select id="speedInput">
+                        <option value="160">Медленно</option>
+                        <option value="75" selected>Обычно</option>
+                        <option value="18">Быстро</option>
+                    </select>
+                </label>
+                <button class="btn" id="shuffleBtn">Перемешать</button>
+            </div>
+            <div class="chart-wrap">
+                <div class="chart-meta"><span id="chartState">Массив готов к сортировке</span><span id="operationCount">Операций: 0</span></div>
+                <div class="chart" id="chart" aria-label="Визуализация массива"></div>
+            </div>
+            <div class="legend">
+                <span class="legend-item"><i class="legend-swatch" style="background:#3698c8"></i>Элемент</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:#f0ad4e"></i>Сравнение</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:#d9534f"></i>Перестановка</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:#5cb85c"></i>Отсортировано</span>
+            </div>
+            <div class="progress-area">
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-caption"><span id="progressText">0%</span><span id="stepText">Шаг 0 из 0</span></div>
+            </div>
+        </section>
+      </div>
+      <div class="col-md-3">
+        <aside class="panel info-panel">
+            <div class="panel-heading">Информация</div>
+            <div class="panel-body" id="algoInfo"></div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="row lower-row" id="details">
+      <div class="col-md-5">
+        <section class="panel text-panel">
+            <div class="panel-heading">Как работает алгоритм</div>
+            <div class="panel-body" id="algoExplanation"></div>
+        </section>
+      </div>
+      <div class="col-md-7">
+        <section class="panel" id="code">
+            <div class="panel-heading code-heading">
+                <span>Пример кода</span>
+                <div class="code-tabs">
+                    <button class="code-tab active" data-lang="js">JavaScript</button>
+                    <button class="code-tab" data-lang="py">Python</button>
+                </div>
+                <button class="copy-button" id="copyBtn">Копировать</button>
+            </div>
+            <pre><code id="codeBlock"></code></pre>
+            <div class="code-foot" id="codeFoot">Функция возвращает новый отсортированный массив.</div>
+        </section>
+      </div>
+    </div>
+</main>
+
+
+<script>
+'use strict';
+
+const algorithms = [
+  {
+    id:'bubble', name:'Пузырьковая', en:'Bubble sort', family:'Обменная', stable:'Да', inPlace:'Да', best:'O(n)', average:'O(n²)', worst:'O(n²)', memory:'O(1)',
+    description:'Соседние элементы сравниваются и меняются местами, если стоят в неправильном порядке. Большие значения постепенно перемещаются к концу массива.',
+    steps:['Сравнить два соседних элемента.','Поменять их местами, если левый больше правого.','Повторить проход; после каждого прохода последний элемент уже находится на своём месте.','Завершить, когда за проход не произошло ни одной перестановки.'],
+    good:'Небольшие массивы и обучение базовой логике сортировок.',
+    js:`function bubbleSort(arr) {
+    const a = [...arr];
+    for (let end = a.length - 1; end > 0; end--) {
+        let changed = false;
+        for (let i = 0; i < end; i++) {
+            if (a[i] > a[i + 1]) {
+                [a[i], a[i + 1]] = [a[i + 1], a[i]];
+                changed = true;
+            }
+        }
+        if (!changed) break;
+    }
+    return a;
+}`,
+    py:`def bubble_sort(values):
+    a = values.copy()
+    for end in range(len(a) - 1, 0, -1):
+        changed = False
+        for i in range(end):
+            if a[i] > a[i + 1]:
+                a[i], a[i + 1] = a[i + 1], a[i]
+                changed = True
+        if not changed:
+            break
+    return a`
+  },
+  {
+    id:'selection', name:'Выбором', en:'Selection sort', family:'Выборочная', stable:'Нет', inPlace:'Да', best:'O(n²)', average:'O(n²)', worst:'O(n²)', memory:'O(1)',
+    description:'На каждой позиции алгоритм ищет минимальный элемент в оставшейся части массива и ставит его в начало этой части.',
+    steps:['Принять текущую позицию за место для минимума.','Просмотреть элементы справа и найти наименьший.','Поменять найденный минимум с элементом на текущей позиции.','Перейти к следующей позиции.'],
+    good:'Сценарии, где важно небольшое количество записей в массив, а скорость не критична.',
+    js:`function selectionSort(arr) {
+    const a = [...arr];
+    for (let i = 0; i < a.length - 1; i++) {
+        let min = i;
+        for (let j = i + 1; j < a.length; j++) {
+            if (a[j] < a[min]) min = j;
+        }
+        if (min !== i) {
+            [a[i], a[min]] = [a[min], a[i]];
+        }
+    }
+    return a;
+}`,
+    py:`def selection_sort(values):
+    a = values.copy()
+    for i in range(len(a) - 1):
+        min_index = i
+        for j in range(i + 1, len(a)):
+            if a[j] < a[min_index]:
+                min_index = j
+        a[i], a[min_index] = a[min_index], a[i]
+    return a`
+  },
+  {
+    id:'insertion', name:'Вставками', en:'Insertion sort', family:'Вставочная', stable:'Да', inPlace:'Да', best:'O(n)', average:'O(n²)', worst:'O(n²)', memory:'O(1)',
+    description:'Массив постепенно делится на отсортированную и неотсортированную части. Очередной элемент вставляется в правильное место отсортированной части.',
+    steps:['Считать первый элемент отсортированной частью.','Взять следующий элемент.','Сдвигать большие элементы вправо, пока не найдется подходящее место.','Вставить выбранный элемент и продолжить.'],
+    good:'Маленькие массивы и почти отсортированные данные; часто используется внутри гибридных сортировок.',
+    js:`function insertionSort(arr) {
+    const a = [...arr];
+    for (let i = 1; i < a.length; i++) {
+        const value = a[i];
+        let j = i - 1;
+        while (j >= 0 && a[j] > value) {
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = value;
+    }
+    return a;
+}`,
+    py:`def insertion_sort(values):
+    a = values.copy()
+    for i in range(1, len(a)):
+        value = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > value:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = value
+    return a`
+  },
+  {
+    id:'cocktail', name:'Шейкерная', en:'Cocktail sort', family:'Обменная', stable:'Да', inPlace:'Да', best:'O(n)', average:'O(n²)', worst:'O(n²)', memory:'O(1)',
+    description:'Двунаправленная версия пузырьковой сортировки. Один проход перемещает большой элемент вправо, следующий — маленький влево.',
+    steps:['Пройти слева направо и переместить максимальный элемент к правой границе.','Уменьшить правую границу.','Пройти справа налево и переместить минимальный элемент к левой границе.','Сужать границы, пока обмены не прекратятся.'],
+    good:'Учебная демонстрация двунаправленного обмена; практическое применение ограничено.',
+    js:`function cocktailSort(arr) {
+    const a = [...arr];
+    let left = 0, right = a.length - 1;
+    while (left < right) {
+        let changed = false;
+        for (let i = left; i < right; i++) {
+            if (a[i] > a[i + 1]) {
+                [a[i], a[i + 1]] = [a[i + 1], a[i]];
+                changed = true;
+            }
+        }
+        right--;
+        for (let i = right; i > left; i--) {
+            if (a[i - 1] > a[i]) {
+                [a[i - 1], a[i]] = [a[i], a[i - 1]];
+                changed = true;
+            }
+        }
+        left++;
+        if (!changed) break;
+    }
+    return a;
+}`,
+    py:`def cocktail_sort(values):
+    a = values.copy()
+    left, right = 0, len(a) - 1
+    while left < right:
+        changed = False
+        for i in range(left, right):
+            if a[i] > a[i + 1]:
+                a[i], a[i + 1] = a[i + 1], a[i]
+                changed = True
+        right -= 1
+        for i in range(right, left, -1):
+            if a[i - 1] > a[i]:
+                a[i - 1], a[i] = a[i], a[i - 1]
+                changed = True
+        left += 1
+        if not changed:
+            break
+    return a`
+  },
+  {
+    id:'shell', name:'Шелла', en:'Shell sort', family:'Вставочная', stable:'Нет', inPlace:'Да', best:'Зависит от шага', average:'Зависит от шага', worst:'O(n²) для простых шагов', memory:'O(1)',
+    description:'Обобщение сортировки вставками. Сначала сравниваются элементы, находящиеся далеко друг от друга; расстояние постепенно уменьшается до единицы.',
+    steps:['Выбрать начальный шаг, например половину длины массива.','Выполнить сортировку вставками для групп элементов с этим шагом.','Уменьшить шаг.','Когда шаг равен единице, выполнить финальную вставочную сортировку.'],
+    good:'Средние по размеру массивы, когда нужна простая реализация без дополнительной памяти.',
+    js:`function shellSort(arr) {
+    const a = [...arr];
+    for (let gap = Math.floor(a.length / 2); gap > 0; gap = Math.floor(gap / 2)) {
+        for (let i = gap; i < a.length; i++) {
+            const value = a[i];
+            let j = i;
+            while (j >= gap && a[j - gap] > value) {
+                a[j] = a[j - gap];
+                j -= gap;
+            }
+            a[j] = value;
+        }
+    }
+    return a;
+}`,
+    py:`def shell_sort(values):
+    a = values.copy()
+    gap = len(a) // 2
+    while gap > 0:
+        for i in range(gap, len(a)):
+            value = a[i]
+            j = i
+            while j >= gap and a[j - gap] > value:
+                a[j] = a[j - gap]
+                j -= gap
+            a[j] = value
+        gap //= 2
+    return a`
+  },
+  {
+    id:'comb', name:'Расчёской', en:'Comb sort', family:'Обменная', stable:'Нет', inPlace:'Да', best:'O(n log n) ориентировочно', average:'O(n²)', worst:'O(n²)', memory:'O(1)',
+    description:'Похожа на пузырьковую сортировку, но сначала сравнивает элементы на большом расстоянии. Расстояние уменьшается с коэффициентом примерно 1,3.',
+    steps:['Установить шаг примерно равным длине массива, делённой на 1,3.','Сравнивать элементы, разделённые этим шагом, и менять их при необходимости.','Уменьшать шаг, пока он не станет равен единице.','Продолжать обмены с шагом один до полного упорядочивания.'],
+    good:'Учебная альтернатива пузырьковой сортировке; может быстро устранять элементы, далеко стоящие от нужной позиции.',
+    js:`function combSort(arr) {
+    const a = [...arr];
+    let gap = a.length;
+    let swapped = true;
+    while (gap > 1 || swapped) {
+        gap = Math.max(1, Math.floor(gap / 1.3));
+        swapped = false;
+        for (let i = 0; i + gap < a.length; i++) {
+            if (a[i] > a[i + gap]) {
+                [a[i], a[i + gap]] = [a[i + gap], a[i]];
+                swapped = true;
+            }
+        }
+    }
+    return a;
+}`,
+    py:`def comb_sort(values):
+    a = values.copy()
+    gap = len(a)
+    swapped = True
+    while gap > 1 or swapped:
+        gap = max(1, int(gap / 1.3))
+        swapped = False
+        for i in range(len(a) - gap):
+            if a[i] > a[i + gap]:
+                a[i], a[i + gap] = a[i + gap], a[i]
+                swapped = True
+    return a`
+  },
+  {
+    id:'merge', name:'Слиянием', en:'Merge sort', family:'Разделяй и властвуй', stable:'Да', inPlace:'Нет', best:'O(n log n)', average:'O(n log n)', worst:'O(n log n)', memory:'O(n)',
+    description:'Рекурсивно делит массив на половины, сортирует каждую половину и объединяет две отсортированные части в одну.',
+    steps:['Разделить массив на две части.','Повторять деление, пока в каждой части не останется по одному элементу.','Сравнивать первые элементы двух частей.','Записывать меньший элемент в результирующий массив до полного слияния.'],
+    good:'Большие объёмы данных, стабильная сортировка и предсказуемое время O(n log n).',
+    js:`function mergeSort(arr) {
+    if (arr.length <= 1) return arr.slice();
+    const middle = Math.floor(arr.length / 2);
+    const left = mergeSort(arr.slice(0, middle));
+    const right = mergeSort(arr.slice(middle));
+    const result = [];
+    let i = 0, j = 0;
+    while (i < left.length && j < right.length) {
+        result.push(left[i] <= right[j] ? left[i++] : right[j++]);
+    }
+    return result.concat(left.slice(i), right.slice(j));
+}`,
+    py:`def merge_sort(values):
+    if len(values) <= 1:
+        return values.copy()
+    middle = len(values) // 2
+    left = merge_sort(values[:middle])
+    right = merge_sort(values[middle:])
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i]); i += 1
+        else:
+            result.append(right[j]); j += 1
+    return result + left[i:] + right[j:]`
+  },
+  {
+    id:'quick', name:'Быстрая', en:'Quick sort', family:'Разделяй и властвуй', stable:'Нет', inPlace:'Обычно да', best:'O(n log n)', average:'O(n log n)', worst:'O(n²)', memory:'O(log n) в среднем',
+    description:'Выбирается опорный элемент. Массив разбивается на элементы меньше и больше опорного, после чего части сортируются рекурсивно.',
+    steps:['Выбрать опорный элемент.','Переместить элементы меньше опорного в левую часть, остальные — в правую.','Поставить опорный элемент между частями.','Рекурсивно отсортировать левую и правую части.'],
+    good:'Быстрая сортировка массивов в памяти; важен выбор опорного элемента, чтобы избегать худшего случая.',
+    js:`function quickSort(arr) {
+    const a = [...arr];
+    function partition(low, high) {
+        const pivot = a[high];
+        let i = low;
+        for (let j = low; j < high; j++) {
+            if (a[j] < pivot) {
+                [a[i], a[j]] = [a[j], a[i]];
+                i++;
+            }
+        }
+        [a[i], a[high]] = [a[high], a[i]];
+        return i;
+    }
+    function sort(low, high) {
+        if (low >= high) return;
+        const p = partition(low, high);
+        sort(low, p - 1);
+        sort(p + 1, high);
+    }
+    sort(0, a.length - 1);
+    return a;
+}`,
+    py:`def quick_sort(values):
+    a = values.copy()
+    def sort(low, high):
+        if low >= high:
+            return
+        pivot = a[high]
+        i = low
+        for j in range(low, high):
+            if a[j] < pivot:
+                a[i], a[j] = a[j], a[i]
+                i += 1
+        a[i], a[high] = a[high], a[i]
+        sort(low, i - 1)
+        sort(i + 1, high)
+    sort(0, len(a) - 1)
+    return a`
+  },
+  {
+    id:'heap', name:'Пирамидальная', en:'Heap sort', family:'Выборочная', stable:'Нет', inPlace:'Да', best:'O(n log n)', average:'O(n log n)', worst:'O(n log n)', memory:'O(1)',
+    description:'Строит из массива двоичную кучу. Максимальный элемент находится в корне; его переносят в конец, после чего куча восстанавливается.',
+    steps:['Построить max-heap — кучу, где родитель не меньше потомков.','Поменять корень с последним элементом кучи.','Уменьшить размер кучи и восстановить её свойство.','Повторять, пока не останется один элемент.'],
+    good:'Когда нужна гарантированная сложность O(n log n) и сортировка почти без дополнительной памяти.',
+    js:`function heapSort(arr) {
+    const a = [...arr];
+    function heapify(size, root) {
+        let largest = root;
+        const left = 2 * root + 1, right = 2 * root + 2;
+        if (left < size && a[left] > a[largest]) largest = left;
+        if (right < size && a[right] > a[largest]) largest = right;
+        if (largest !== root) {
+            [a[root], a[largest]] = [a[largest], a[root]];
+            heapify(size, largest);
+        }
+    }
+    for (let i = Math.floor(a.length / 2) - 1; i >= 0; i--) heapify(a.length, i);
+    for (let end = a.length - 1; end > 0; end--) {
+        [a[0], a[end]] = [a[end], a[0]];
+        heapify(end, 0);
+    }
+    return a;
+}`,
+    py:`def heap_sort(values):
+    a = values.copy()
+    def heapify(size, root):
+        largest = root
+        left, right = 2 * root + 1, 2 * root + 2
+        if left < size and a[left] > a[largest]:
+            largest = left
+        if right < size and a[right] > a[largest]:
+            largest = right
+        if largest != root:
+            a[root], a[largest] = a[largest], a[root]
+            heapify(size, largest)
+    for i in range(len(a) // 2 - 1, -1, -1):
+        heapify(len(a), i)
+    for end in range(len(a) - 1, 0, -1):
+        a[0], a[end] = a[end], a[0]
+        heapify(end, 0)
+    return a`
+  },
+  {
+    id:'counting', name:'Подсчётом', en:'Counting sort', family:'Непосредственный подсчёт', stable:'Нет (частотная версия)', inPlace:'Нет', best:'O(n + k)', average:'O(n + k)', worst:'O(n + k)', memory:'O(n + k)',
+    description:'Подходит для целых чисел из небольшого диапазона. Алгоритм подсчитывает, сколько раз встречается каждое значение, и восстанавливает отсортированный массив.',
+    steps:['Найти минимальное и максимальное значения.','Создать массив счётчиков для диапазона значений.','Посчитать частоту каждого числа.','Записать значения обратно в исходный массив в порядке возрастания.'],
+    good:'Целые числа, когда диапазон значений k не слишком велик относительно количества элементов n.',
+    js:`function countingSort(arr) {
+    if (arr.length === 0) return [];
+    const min = Math.min(...arr), max = Math.max(...arr);
+    const counts = new Array(max - min + 1).fill(0);
+    for (const value of arr) counts[value - min]++;
+    const result = [];
+    for (let i = 0; i < counts.length; i++) {
+        for (let n = 0; n < counts[i]; n++) result.push(i + min);
+    }
+    return result;
+}`,
+    py:`def counting_sort(values):
+    if not values:
+        return []
+    minimum, maximum = min(values), max(values)
+    counts = [0] * (maximum - minimum + 1)
+    for value in values:
+        counts[value - minimum] += 1
+    result = []
+    for offset, count in enumerate(counts):
+        result.extend([offset + minimum] * count)
+    return result`
+  },
+  {
+    id:'radix', name:'Поразрядная', en:'Radix sort (LSD)', family:'Цифровая', stable:'Да (при стабильном проходе)', inPlace:'Нет', best:'O(d · (n + b))', average:'O(d · (n + b))', worst:'O(d · (n + b))', memory:'O(n + b)',
+    description:'Сортирует числа не целиком, а по отдельным разрядам. В этой версии проходы идут от младшего разряда к старшему; каждый проход должен быть стабильным.',
+    steps:['Начать с единиц, затем перейти к десяткам, сотням и так далее.','Распределить числа по корзинам в зависимости от текущей цифры.','Собрать числа обратно, сохраняя порядок внутри каждой корзины.','Повторять, пока не обработан самый старший разряд.'],
+    good:'Большие массивы целых неотрицательных чисел с ограниченным количеством разрядов.',
+    js:`function radixSort(arr) {
+    let a = [...arr];
+    if (a.length === 0) return a;
+    const max = Math.max(...a);
+    for (let exp = 1; Math.floor(max / exp) > 0; exp *= 10) {
+        const output = new Array(a.length);
+        const count = new Array(10).fill(0);
+        for (const value of a) count[Math.floor(value / exp) % 10]++;
+        for (let i = 1; i < 10; i++) count[i] += count[i - 1];
+        for (let i = a.length - 1; i >= 0; i--) {
+            const digit = Math.floor(a[i] / exp) % 10;
+            output[--count[digit]] = a[i];
+        }
+        a = output;
+    }
+    return a;
+}`,
+    py:`def radix_sort(values):
+    a = values.copy()
+    if not a:
+        return a
+    exp = 1
+    while max(a) // exp > 0:
+        count = [0] * 10
+        output = [0] * len(a)
+        for value in a:
+            count[(value // exp) % 10] += 1
+        for i in range(1, 10):
+            count[i] += count[i - 1]
+        for value in reversed(a):
+            digit = (value // exp) % 10
+            count[digit] -= 1
+            output[count[digit]] = value
+        a = output
+        exp *= 10
+    return a`
+  },
+  {
+    id:'bucket', name:'Блочная', en:'Bucket sort', family:'Распределительная', stable:'Зависит от сортировки внутри корзин', inPlace:'Нет', best:'O(n + k)', average:'O(n + k)', worst:'O(n²)', memory:'O(n + k)',
+    description:'Значения распределяются по нескольким корзинам. Каждая корзина сортируется отдельно, после чего корзины объединяются.',
+    steps:['Создать набор корзин для диапазона значений.','Распределить элементы по корзинам.','Отсортировать содержимое каждой корзины.','Объединить корзины по порядку.'],
+    good:'Данные, равномерно распределённые по известному числовому диапазону.',
+    js:`function bucketSort(arr, bucketCount = 10) {
+    if (arr.length === 0) return [];
+    const min = Math.min(...arr), max = Math.max(...arr);
+    if (min === max) return [...arr];
+    const buckets = Array.from({ length: bucketCount }, () => []);
+    for (const value of arr) {
+        const index = Math.min(bucketCount - 1,
+            Math.floor((value - min) / (max - min) * bucketCount));
+        buckets[index].push(value);
+    }
+    return buckets.flatMap(bucket => bucket.sort((a, b) => a - b));
+}`,
+    py:`def bucket_sort(values, bucket_count=10):
+    if not values:
+        return []
+    minimum, maximum = min(values), max(values)
+    if minimum == maximum:
+        return values.copy()
+    buckets = [[] for _ in range(bucket_count)]
+    for value in values:
+        index = int((value - minimum) / (maximum - minimum) * bucket_count)
+        index = min(bucket_count - 1, index)
+        buckets[index].append(value)
+    result = []
+    for bucket in buckets:
+        result.extend(sorted(bucket))
+    return result`
+  }
+];
+
+const $ = (id) => document.getElementById(id);
+let selectedId = 'bubble';
+let language = 'js';
+let sourceArray = [];
+let displayArray = [];
+let timeline = [];
+let stepIndex = 0;
+let timer = null;
+let running = false;
+let lastHighlights = [];
+let sortedSet = new Set();
+let delay = 75;
+
+function currentAlgorithm(){ return algorithms.find(item => item.id === selectedId); }
+function randomArray(size){ return Array.from({length:size}, () => Math.floor(Math.random()*90)+10); }
+function renderAlgorithmList(){
+  $('algorithmList').innerHTML = '';
+  algorithms.forEach((algo,index) => {
+    const button = document.createElement('button');
+    button.className = 'algorithm-button' + (algo.id === selectedId ? ' selected' : '');
+    button.type = 'button';
+    button.innerHTML = `<span class="algorithm-number">${index+1}.</span><span>${algo.name}</span>`;
+    button.addEventListener('click', () => selectAlgorithm(algo.id));
+    $('algorithmList').appendChild(button);
+  });
+}
+function selectAlgorithm(id){
+  stopRun();
+  timeline = [];
+  selectedId = id;
+  renderAlgorithmList();
+  renderInfo();
+  renderExplanation();
+  renderCode();
+  $('currentAlgoLabel').textContent = currentAlgorithm().name;
+  resetVisualization(false);
+}
+function renderInfo(){
+  const a = currentAlgorithm();
+  $('algoInfo').innerHTML = `
+    <h2 class="algo-name">${a.name}</h2>
+    <div class="algo-en">${a.en} · ${a.family}</div>
+    <p class="algo-description">${a.description}</p>
+    <table class="metrics" aria-label="Характеристики алгоритма">
+      <tr><th>Лучший случай</th><td>${a.best}</td></tr>
+      <tr><th>Средний случай</th><td>${a.average}</td></tr>
+      <tr><th>Худший случай</th><td>${a.worst}</td></tr>
+      <tr><th>Доп. память</th><td>${a.memory}</td></tr>
+      <tr><th>Стабильность</th><td>${a.stable}</td></tr>
+      <tr><th>Сортировка на месте</th><td>${a.inPlace}</td></tr>
+    </table>
+    <div class="best-for"><strong>Применение:</strong> ${a.good}</div>`;
+}
+function renderExplanation(){
+  const a = currentAlgorithm();
+  $('algoExplanation').innerHTML = `<p>${a.description}</p><ol class="steps-list">${a.steps.map(step => `<li>${step}</li>`).join('')}</ol>`;
+}
+function renderCode(){
+  const a = currentAlgorithm();
+  $('codeBlock').textContent = language === 'js' ? a.js : a.py;
+  $('codeFoot').textContent = language === 'js'
+    ? 'JavaScript · функция возвращает новый отсортированный массив и не изменяет исходный.'
+    : 'Python · функция возвращает новый отсортированный список и не изменяет исходный.';
+  document.querySelectorAll('.code-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.lang === language));
+}
+function setLanguage(next){ language = next; renderCode(); }
+document.querySelectorAll('.code-tab').forEach(tab => tab.addEventListener('click', () => setLanguage(tab.dataset.lang)));
+$('copyBtn').addEventListener('click', function() {
+  var range = document.createRange();
+  range.selectNodeContents($('codeBlock'));
+  var selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+  try {
+    document.execCommand('copy');
+    $('copyBtn').textContent = 'Скопировано';
+  } catch (error) {
+    $('copyBtn').textContent = 'Выделено';
+  }
+  setTimeout(function() { $('copyBtn').textContent = 'Копировать'; }, 1300);
+});
+
+function addCompare(i,j,extra={}){ timeline.push({type:'compare',i,j,...extra}); }
+function addSwap(i,j,extra={}){ timeline.push({type:'swap',i,j,...extra}); }
+function addWrite(i,value){ timeline.push({type:'write',i,value}); }
+function addDone(indices){ timeline.push({type:'done',indices:Array.isArray(indices)?indices:[indices]}); }
+function makeTimeline(input){
+  const a = input.slice();
+  const ops = timeline;
+  switch(selectedId){
+    case 'bubble': {
+      for(let end=a.length-1; end>0; end--){
+        let changed=false;
+        for(let i=0;i<end;i++){
+          addCompare(i,i+1);
+          if(a[i]>a[i+1]){ [a[i],a[i+1]]=[a[i+1],a[i]]; addSwap(i,i+1); changed=true; }
+        }
+        addDone(end);
+        if(!changed) break;
+      }
+      addDone(Array.from({length:a.length},(_,i)=>i)); break;
+    }
+    case 'selection': {
+      for(let i=0;i<a.length-1;i++){
+        let min=i;
+        for(let j=i+1;j<a.length;j++){ addCompare(min,j); if(a[j]<a[min]) min=j; }
+        if(min!==i){ [a[i],a[min]]=[a[min],a[i]]; addSwap(i,min); }
+        addDone(i);
+      }
+      addDone(a.map((_,i)=>i)); break;
+    }
+    case 'insertion': {
+      for(let i=1;i<a.length;i++){
+        let j=i;
+        while(j>0){ addCompare(j-1,j); if(a[j-1]<=a[j]) break; [a[j-1],a[j]]=[a[j],a[j-1]]; addSwap(j-1,j); j--; }
+        addDone(Array.from({length:i+1},(_,k)=>k));
+      }
+      addDone(a.map((_,i)=>i)); break;
+    }
+    case 'cocktail': {
+      let left=0,right=a.length-1,swapped=true;
+      while(left<right && swapped){
+        swapped=false;
+        for(let i=left;i<right;i++){ addCompare(i,i+1); if(a[i]>a[i+1]){[a[i],a[i+1]]=[a[i+1],a[i]];addSwap(i,i+1);swapped=true;} }
+        addDone(right); right--;
+        for(let i=right;i>left;i--){ addCompare(i-1,i); if(a[i-1]>a[i]){[a[i-1],a[i]]=[a[i],a[i-1]];addSwap(i-1,i);swapped=true;} }
+        addDone(left); left++;
+      }
+      addDone(a.map((_,i)=>i)); break;
+    }
+    case 'shell': {
+      for(let gap=Math.floor(a.length/2);gap>0;gap=Math.floor(gap/2)){
+        for(let i=gap;i<a.length;i++){
+          let j=i;
+          while(j>=gap){ addCompare(j-gap,j); if(a[j-gap]<=a[j]) break; [a[j-gap],a[j]]=[a[j],a[j-gap]]; addSwap(j-gap,j); j-=gap; }
+        }
+      }
+      addDone(a.map((_,i)=>i)); break;
+    }
+    case 'comb': {
+      let gap=a.length,swapped=true;
+      while(gap>1||swapped){
+        gap=Math.max(1,Math.floor(gap/1.3)); swapped=false;
+        for(let i=0;i+gap<a.length;i++){ addCompare(i,i+gap); if(a[i]>a[i+gap]){[a[i],a[i+gap]]=[a[i+gap],a[i]];addSwap(i,i+gap);swapped=true;} }
+      }
+      addDone(a.map((_,i)=>i)); break;
+    }
+    case 'merge': {
+      function mergeSort(lo,hi){
+        if(hi-lo<=1) return;
+        const mid=Math.floor((lo+hi)/2); mergeSort(lo,mid); mergeSort(mid,hi);
+        const left=a.slice(lo,mid),right=a.slice(mid,hi); let i=0,j=0,k=lo;
+        while(i<left.length && j<right.length){
+          addCompare(lo+i,mid+j);
+          if(left[i]<=right[j]) { a[k]=left[i]; addWrite(k,left[i]); i++; k++; }
+          else { a[k]=right[j]; addWrite(k,right[j]); j++; k++; }
+        }
+        while(i<left.length) { a[k]=left[i]; addWrite(k,left[i]); i++; k++; }
+        while(j<right.length) { a[k]=right[j]; addWrite(k,right[j]); j++; k++; }
+      }
+      mergeSort(0,a.length); addDone(a.map((_,i)=>i)); break;
+    }
+    case 'quick': {
+      function partition(lo,hi){
+        const pivot=a[hi]; let i=lo;
+        for(let j=lo;j<hi;j++){
+          addCompare(j,hi,{pivot:hi});
+          if(a[j]<pivot){ if(i!==j){[a[i],a[j]]=[a[j],a[i]];addSwap(i,j,{pivot:hi});} i++; }
+        }
+        if(i!==hi){[a[i],a[hi]]=[a[hi],a[i]];addSwap(i,hi);} addDone(i); return i;
+      }
+      function quick(lo,hi){ if(lo>=hi)return; const p=partition(lo,hi); quick(lo,p-1); quick(p+1,hi); }
+      quick(0,a.length-1); addDone(a.map((_,i)=>i)); break;
+    }
+    case 'heap': {
+      function heapify(size,root){
+        let largest=root,l=root*2+1,r=root*2+2;
+        if(l<size){addCompare(l,largest);if(a[l]>a[largest])largest=l;}
+        if(r<size){addCompare(r,largest);if(a[r]>a[largest])largest=r;}
+        if(largest!==root){[a[root],a[largest]]=[a[largest],a[root]];addSwap(root,largest);heapify(size,largest);}
+      }
+      for(let i=Math.floor(a.length/2)-1;i>=0;i--)heapify(a.length,i);
+      for(let end=a.length-1;end>0;end--){[a[0],a[end]]=[a[end],a[0]];addSwap(0,end);addDone(end);heapify(end,0);}
+      addDone(a.map((_,i)=>i)); break;
+    }
+    case 'counting': {
+      if(a.length){const min=Math.min(...a),max=Math.max(...a),counts=new Array(max-min+1).fill(0);
+        a.forEach(v=>counts[v-min]++); let k=0;
+        for(let n=0;n<counts.length;n++) for(let c=0;c<counts[n];c++){a[k]=n+min;addWrite(k,a[k]);k++;}
+      }
+      addDone(a.map((_,i)=>i)); break;
+    }
+    case 'radix': {
+      if(a.length){const max=Math.max(...a);
+        for(let exp=1;Math.floor(max/exp)>0;exp*=10){
+          const count=new Array(10).fill(0),output=new Array(a.length);
+          for(let i=0;i<a.length;i++){addCompare(i,i,{digit:Math.floor(a[i]/exp)%10});count[Math.floor(a[i]/exp)%10]++;}
+          for(let i=1;i<10;i++)count[i]+=count[i-1];
+          for(let i=a.length-1;i>=0;i--){const d=Math.floor(a[i]/exp)%10;output[--count[d]]=a[i];}
+          for(let i=0;i<a.length;i++){a[i]=output[i];addWrite(i,a[i]);}
+        }
+      }
+      addDone(a.map((_,i)=>i)); break;
+    }
+    case 'bucket': {
+      if(a.length){const min=Math.min(...a),max=Math.max(...a),bucketCount=10,buckets=Array.from({length:bucketCount},()=>[]);
+        a.forEach((v,i)=>{const index=min===max?0:Math.min(bucketCount-1,Math.floor((v-min)/(max-min)*bucketCount));buckets[index].push(v);addCompare(i,index,{bucket:true});});
+        let k=0;
+        for(const bucket of buckets){bucket.sort((x,y)=>x-y);for(const value of bucket){a[k]=value;addWrite(k,value);k++;}}
+      }
+      addDone(a.map((_,i)=>i)); break;
+    }
+  }
+  timeline = ops;
+  timeline.push({type:'finish'});
+}
+function resetVisualization(makeNewArray=true){
+  stopRun();
+  if(makeNewArray || sourceArray.length !== Number($('sizeInput').value)) {
+    sourceArray=randomArray(Number($('sizeInput').value));
+  }
+  displayArray=sourceArray.slice(); timeline=[];stepIndex=0;sortedSet=new Set();lastHighlights=[];
+  renderBars(); updateProgress(); $('chartState').textContent='Массив готов к сортировке'; $('operationCount').textContent='Операций: 0';
+  $('runBtn').textContent='Запустить';
+}
+function renderBars(highlights=[]){
+  const chart=$('chart'); chart.innerHTML='';
+  const max=Math.max(1,...displayArray);
+  displayArray.forEach((value,index)=>{
+    const bar=document.createElement('div');bar.className='bar';
+    if(sortedSet.has(index))bar.classList.add('done');
+    if(highlights.some(h=>h.index===index&&h.type==='compare'))bar.className='bar compare';
+    if(highlights.some(h=>h.index===index&&h.type==='swap'))bar.className='bar swap';
+    if(highlights.some(h=>h.index===index&&h.type==='pivot'))bar.className='bar pivot';
+    bar.style.width=(100/displayArray.length)+'%';bar.style.height=(Math.max(3,value/max*91))+'%';
+    const label=document.createElement('span');label.className='bar-value';label.textContent=value;bar.appendChild(label);
+    bar.title=`Индекс ${index}: ${value}`;chart.appendChild(bar);
+  });
+  $('chart').classList.toggle('show-values',displayArray.length<=18);
+}
+function updateProgress(){
+  const total=timeline.length;
+  const percent=total?Math.round(stepIndex/total*100):0;
+  $('progressFill').style.width=percent+'%';$('progressText').textContent=percent+'%';
+  $('stepText').textContent=`Шаг ${stepIndex} из ${total}`;
+  $('operationCount').textContent=`Операций: ${stepIndex}`;
+}
+function prepareTimeline(){ if(timeline.length===0) makeTimeline(sourceArray); }
+function applyNextStep(){
+  if(stepIndex>=timeline.length)return false;
+  const op=timeline[stepIndex++];let highlights=[];
+  if(op.type==='compare'){
+    if(Number.isInteger(op.i))highlights.push({index:op.i,type:'compare'});
+    if(Number.isInteger(op.j)&&op.j!==op.i)highlights.push({index:op.j,type:'compare'});
+    if(Number.isInteger(op.pivot))highlights.push({index:op.pivot,type:'pivot'});
+    $('chartState').textContent=op.bucket?'Распределение по корзинам':(op.digit!==undefined?`Проверка разряда ${op.digit}`:'Сравнение элементов');
+  }else if(op.type==='swap'){
+    [displayArray[op.i],displayArray[op.j]]=[displayArray[op.j],displayArray[op.i]];
+    highlights=[{index:op.i,type:'swap'},{index:op.j,type:'swap'}];$('chartState').textContent='Перестановка элементов';
+    if(Number.isInteger(op.pivot))highlights.push({index:op.pivot,type:'pivot'});
+  }else if(op.type==='write'){
+    displayArray[op.i]=op.value;highlights=[{index:op.i,type:'swap'}];$('chartState').textContent='Запись элемента в массив';
+  }else if(op.type==='done'){
+    op.indices.forEach(i=>sortedSet.add(i));$('chartState').textContent='Часть массива отсортирована';
+  }else if(op.type==='finish'){
+    sortedSet=new Set(displayArray.map((_,i)=>i));$('chartState').textContent='Сортировка завершена';
+  }
+  renderBars(highlights);updateProgress();
+  if(stepIndex>=timeline.length){stopRun();$('runBtn').textContent='Готово';$('chartState').textContent='Сортировка завершена';}
+  return true;
+}
+function play(){
+  if(running){stopRun();return;}
+  if(stepIndex>=timeline.length){prepareTimeline();stepIndex=0;displayArray=sourceArray.slice();sortedSet.clear();}
+  prepareTimeline();running=true;$('runBtn').textContent='Пауза';
+  const tick=()=>{
+    if(!running)return;
+    const chunk=delay<=24?Math.ceil(28/delay):1;
+    for(let n=0;n<chunk;n++){if(!applyNextStep()){stopRun();break;}}
+    if(running)timer=setTimeout(tick,delay);
+  };
+  tick();
+}
+function stopRun(){running=false;if(timer!==null){clearTimeout(timer);timer=null;}if($('runBtn'))$('runBtn').textContent='Запустить';}
+$('runBtn').addEventListener('click',play);
+$('stepBtn').addEventListener('click',()=>{stopRun();prepareTimeline();if(stepIndex===0)displayArray=sourceArray.slice();applyNextStep();});
+$('resetBtn').addEventListener('click',()=>{timeline=[];resetVisualization(false);});
+$('shuffleBtn').addEventListener('click',()=>{timeline=[];resetVisualization(true);});
+$('sizeInput').addEventListener('input',function(){$('sizeValue').textContent=$('sizeInput').value;});
+$('speedInput').addEventListener('change',function(){delay=parseInt(this.value,10);});
+$('sizeInput').addEventListener('change',()=>{timeline=[];resetVisualization();});
+
+// Initial state
+renderAlgorithmList();renderInfo();renderExplanation();renderCode();$('currentAlgoLabel').textContent=currentAlgorithm().name;resetVisualization(true);
+</script>
+</body>
+</html>
